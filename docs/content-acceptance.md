@@ -1,5 +1,7 @@
 # Mac 本地教学问答复核 · T2
 
+[文档目录](README.md) · [操作手册](user-guide.md) · [技术架构](architecture.md) · [故障排查](troubleshooting.md)
+
 2026-12-28 在 macOS 26.4（25E246，Apple Silicon）使用 Python 3.12.13 和 pytest 9.2.0，直接调用本地规则入口 `answer`。只读内置包 `cn-0.1.0`，讲解深度为标准，题内明确给出所需档案、预算、阶段和站位。没有启动游戏、导入私人资料、请求外部模型或让玩家打分。
 
 | 题组 | 首轮 | 修正后复跑 | 仍需核查 |

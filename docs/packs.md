@@ -1,5 +1,7 @@
 # 本地资料包与回退
 
+[文档目录](README.md) · [操作手册](user-guide.md) · [技术架构](architecture.md) · [故障排查](troubleshooting.md)
+
 出厂状态使用随程序安装的 `knowledge.json`。项目不附带发布私钥或测试公钥。未配置受信任公钥时，不能安装外部资料，也不会加载用户目录里已有的外部版本。
 
 ## 谁决定信任哪一份资料

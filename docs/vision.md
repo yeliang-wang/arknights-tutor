@@ -1,5 +1,7 @@
 # 本地画面识别与选窗
 
+[文档目录](README.md) · [操作手册](user-guide.md) · [技术架构](architecture.md) · [故障排查](troubleshooting.md)
+
 ## 可用边界
 
 `vision.recognize(path)` 按内容解码单帧 PNG 或 JPEG，接受中文路径。
@@ -20,7 +22,7 @@
 
 ## 选窗与失效
 
-实时观察需要在上层先核实适用规则和授权，默认关闭。Windows 端由界面线程调用
+实时观察默认关闭。主窗在用户点击「实时选窗」后先询问是否已核实适用规则和授权，取消后不会打开选择器。Windows 端由界面线程调用
 `capture.pick_window(parent)`。取消返回 `None`，成功返回带 `title` 的会话。
 使用 Win32 枚举可见窗口，再在 Qt 对话框中明确选择唯一句柄。微软的[系统选择器](https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/screen-capture)也提供显示器选项，因此此处仅向 [Windows Graphics Capture](https://learn.microsoft.com/en-us/windows/win32/api/windows.graphics.capture.interop/nf-windows-graphics-capture-interop-igraphicscaptureiteminterop-createforwindow) 的 [Python 绑定](https://pypi.org/project/windows-capture/2.0.1/) 传入选中窗口的 HWND。排除桌面、任务栏、最小化窗口与本进程窗口。保留系统默认的采集边框。没有桌面截取、同名窗口匹配或自动改选。
 
