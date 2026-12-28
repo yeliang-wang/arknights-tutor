@@ -1,8 +1,10 @@
 import json
 import sys
+
 import pytest
+
+from arknights_tutor import lessons, sandbox
 from arknights_tutor.session import Session
-from arknights_tutor import sandbox, lessons
 
 
 def test_cancel_and_cooldown():
@@ -54,3 +56,14 @@ def test_reject_forged(monkeypatch):
         sandbox.transact("", {})
     with pytest.raises(ValueError):
         sandbox.packet("a" * 65537)
+
+
+@pytest.mark.skipif(
+    sys.platform not in ("win32", "darwin"), reason="requires OS sandbox"
+)
+def test_all_frozen_answers_in_sandbox():
+    import test_acceptance_content as bank
+
+    for case in bank.POSITIVE + bank.NEGATIVE:
+        ctx = {"depth": "标准", **case.context}
+        assert sandbox.transact(case.prompt, ctx) == lessons.answer(case.prompt, ctx)

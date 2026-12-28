@@ -205,8 +205,6 @@ def _plan(stage, profiles, brief):
 
 def _inventory(text, material):
     # Ambiguous entries remain unknown. In particular 装置 and 全新装置 differ.
-    from decimal import Decimal
-
     prefix = r"(?<!新)" if material == "装置" else ""
     values = re.findall(
         prefix + re.escape(material) + r"\s*[xX×：:=]?\s*(\d{1,10}(?:\.\d{1,4})?)(?![\d.])\s*(万|[wW])?", text
@@ -214,7 +212,8 @@ def _inventory(text, material):
     if len(values) != 1:
         return None
     amount, unit = values[0]
-    return int(Decimal(amount) * (10000 if unit else 1))
+    whole, _, fraction = amount.partition(".")
+    return int(whole) * 10000 + int(fraction.ljust(4, "0")) if unit else int(whole)
 
 
 def _module(question, profile, budget, deep):
