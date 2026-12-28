@@ -28,14 +28,17 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import gateway, lessons, sandbox
-from .board import BoardPanel
-from .library import Library
-from .observation import ObservationPanel
-from .packs import Packs
+from battle_coach import model_gateway as gateway
+from battle_coach.sandbox import client as sandbox
+from battle_coach.speech import Speech
+from battle_coach.teaching import lessons
+from battle_coach.teaching.packs import Packs
+from battle_coach.teaching.session import SCENES, Session
+
+from .observation_panel import ObservationPanel
+from .player_library import Library
 from .preferences import Preferences
-from .session import SCENES, Session
-from .speech import Speech
+from .tactical_map import BoardPanel
 
 THEME = """
 QWidget {font-size:14px;color:#1d3542}

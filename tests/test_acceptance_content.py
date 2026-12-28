@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from arknights_tutor.lessons import answer
+from battle_coach.teaching.lessons import answer
 
 
 @dataclass(frozen=True)

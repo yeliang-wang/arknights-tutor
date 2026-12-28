@@ -31,7 +31,7 @@ def model_dir() -> Path:
     root = (
         Path(sys.executable).parent
         if getattr(sys, "frozen", False)
-        else Path(__file__).resolve().parents[1]
+        else Path(__file__).resolve().parents[2]
     )
     return Path(
         os.environ.get("ARKNIGHTS_ASR_DIR", root / ".models" / MODEL_NAME)

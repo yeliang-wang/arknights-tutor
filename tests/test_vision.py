@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from arknights_tutor import capture, vision
+from battle_coach.perception import capture, vision
 
 
 def parse(*words):

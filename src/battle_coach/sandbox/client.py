@@ -9,7 +9,9 @@ import sys
 import uuid
 from pathlib import Path
 
-WORKER = Path(__file__).resolve().with_name("worker.py")
+from battle_coach.teaching import RULES_DIR
+
+WORKER = RULES_DIR / "worker.py"
 LIMIT = 65536
 
 
@@ -55,7 +57,7 @@ def _exchange(req):
     if sys.platform == "darwin":
         raw = _mac(payload)
     elif sys.platform == "win32":
-        from .win_sandbox import run_worker
+        from .windows import run_worker
 
         raw = run_worker(WORKER, payload, 1.0)
     else:

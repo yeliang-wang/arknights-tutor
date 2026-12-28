@@ -3,8 +3,8 @@ import threading
 import pytest
 from PySide6.QtCore import Qt
 
-from arknights_tutor import sandbox
-from arknights_tutor.board import BoardPanel
+from battle_coach.desktop.tactical_map import BoardPanel
+from battle_coach.sandbox import client as sandbox
 
 MARK = {"operator": "克洛丝", "row": 3, "col": 2, "direction": "右"}
 RANGES = {

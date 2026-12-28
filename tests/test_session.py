@@ -3,8 +3,9 @@ import sys
 
 import pytest
 
-from arknights_tutor import lessons, sandbox
-from arknights_tutor.session import Session
+from battle_coach.sandbox import client as sandbox
+from battle_coach.teaching import lessons
+from battle_coach.teaching.session import Session
 
 
 def test_cancel_and_cooldown():

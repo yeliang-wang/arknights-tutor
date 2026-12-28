@@ -9,8 +9,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from arknights_tutor import gateway as gw
-from arknights_tutor.lessons import OPERATORS, answer
+from battle_coach import model_gateway as gw
+from battle_coach.teaching.lessons import OPERATORS, answer
 
 KEY = "offline-credential-for-test"
 FACTS = answer("克洛丝的一技能", {})["facts"]

@@ -10,7 +10,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
-from arknights_tutor import packs
+from battle_coach.teaching import packs
 
 
 def sign(source: Path, destination: Path, key: Ed25519PrivateKey) -> str:

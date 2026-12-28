@@ -7,8 +7,8 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QDialog, QFileDialog, QLineEdit
 
-from arknights_tutor import lessons, packs
-from arknights_tutor.preferences import Preferences
+from battle_coach.desktop.preferences import Preferences
+from battle_coach.teaching import lessons, packs
 from tools.pack_sign import sign
 
 

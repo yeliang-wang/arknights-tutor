@@ -7,7 +7,7 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
-from arknights_tutor import lessons, packs
+from battle_coach.teaching import lessons, packs
 from tools.pack_sign import sign
 
 

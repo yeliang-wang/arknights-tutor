@@ -2,7 +2,11 @@
 
 [文档目录](README.md) · [操作手册](user-guide.md) · [技术架构](architecture.md) · [故障排查](troubleshooting.md)
 
-请将完整项目放在自己的可写本地目录，确认其中有 `pyproject.toml`、`uv.lock`、`arknights_tutor/` 和启动脚本。以下命令都在这个目录里执行。首次安装需要联网获取 Python 3.12 和依赖。日常启动直接调用项目里的 `.venv`，无需重新同步依赖、设置模型密钥或启动游戏。
+请将完整项目放在自己的可写本地目录，确认其中有 `pyproject.toml`、`uv.lock`、`src/battle_coach/` 和启动脚本。以下命令都在这个目录里执行。首次安装需要联网获取 Python 3.12 和依赖。日常启动直接调用项目里的 `.venv`，无需重新同步依赖、设置模型密钥或启动游戏。
+
+## 旧源码升级
+
+首次使用 `src/battle_coach/` 布局时，请在项目根目录重新运行对应的安装命令，更新 Python 的模块搜索路径。如果此前自定义了启动命令，改为 `python -m battle_coach`。安装脚本、双击入口与已保存的个人数据路径保持不变。默认语音模型仍放在根目录的 `.models/`。只有自行部署过资料签名公钥的维护者需要按[资料包说明](packs.md)重新核对并部署公钥。
 
 ## Windows 11 x64
 
@@ -26,7 +30,7 @@
 
 ```powershell
 uv sync --locked --python 3.12 --managed-python
-.\.venv\Scripts\python.exe -m arknights_tutor
+.\.venv\Scripts\python.exe -m battle_coach
 ```
 
 Windows 规则计算依赖独立 AppContainer 和 Job。安装依赖成功后，还需进行[原生沙箱验证](win-sandbox.md)。若启动或自检失败，不要给用户目录增加权限。请记录错误，点「出处」查看资料入口。本次个性化计算会停用。
@@ -40,7 +44,7 @@ uv sync --locked --python 3.12 --managed-python
 ./launch-mac.command
 ```
 
-如果 ZIP 解压丢失了脚本执行位，可从终端运行 `/bin/bash ./launch-mac.command`。底层入口是 `.venv/bin/python -m arknights_tutor`。macOS 主要用于本地离线教学和截图回放，Windows 实机采集另行验证。
+如果 ZIP 解压丢失了脚本执行位，可从终端运行 `/bin/bash ./launch-mac.command`。底层入口是 `.venv/bin/python -m battle_coach`。macOS 主要用于本地离线教学和截图回放，Windows 实机采集另行验证。
 
 ## 首次启动后
 

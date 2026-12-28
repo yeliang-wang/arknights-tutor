@@ -42,7 +42,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import capture, vision
+from battle_coach.perception import capture, vision
 
 
 class _Events(QObject):

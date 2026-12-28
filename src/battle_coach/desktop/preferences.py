@@ -26,8 +26,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import lessons
-from .packs import Packs
+from battle_coach.teaching import lessons
+from battle_coach.teaching.packs import Packs
 
 _TONES = ("温和", "直接", "提问式")
 _DEPTHS = ("简明", "标准", "深入")

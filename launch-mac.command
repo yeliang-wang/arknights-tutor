@@ -9,4 +9,4 @@ if [[ ! -x .venv/bin/python ]]; then
         'uv sync --locked --python 3.12 --managed-python' '详见 docs/install.md。' >&2
     exit 1
 fi
-exec .venv/bin/python -m arknights_tutor
+exec .venv/bin/python -m battle_coach

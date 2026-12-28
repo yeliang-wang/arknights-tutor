@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-from .lessons import OPERATORS, STAGES, _platform, stage_map
+from battle_coach.teaching.lessons import OPERATORS, STAGES, _platform, stage_map
 
 _LOCK = Lock()
 _NAMES = {name.replace("（", "(").replace("）", ")"): name for name in OPERATORS}

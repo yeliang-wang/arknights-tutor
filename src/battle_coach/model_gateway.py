@@ -10,8 +10,9 @@ import ssl
 import threading
 import time
 from functools import lru_cache
-from pathlib import Path
 from queue import Empty, Queue
+
+from battle_coach.teaching import KNOWLEDGE_FILE
 
 HOST = "api.deepseek.com"
 PATH = "/chat/completions"
@@ -36,7 +37,7 @@ _NETWORK = "连接 DeepSeek 失败，已保留本地回答，不会自动重试�
 @lru_cache(maxsize=1)
 def _approved():
     """Compile complete public groups from a pinned resource, never the active user pack."""
-    raw = Path(__file__).with_name("knowledge.json").read_bytes().replace(b"\r\n", b"\n")
+    raw = KNOWLEDGE_FILE.read_bytes().replace(b"\r\n", b"\n")
     if hashlib.sha256(raw).hexdigest() != _KNOWLEDGE_SHA256:
         raise ValueError(_UNAPPROVED)
     data = json.loads(raw)

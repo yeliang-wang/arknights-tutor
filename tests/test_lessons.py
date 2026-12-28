@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from arknights_tutor import lessons as l
+from battle_coach.teaching import lessons as l
 
 
 def ask(question, **ctx):

@@ -12,7 +12,7 @@ pause
 exit /b 1
 
 :run
-".venv\Scripts\python.exe" -m arknights_tutor
+".venv\Scripts\python.exe" -m battle_coach
 set "result=%ERRORLEVEL%"
 popd
 if not "%result%"=="0" (

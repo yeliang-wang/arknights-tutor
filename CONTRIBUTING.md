@@ -8,10 +8,16 @@
 
 ```sh
 uv sync --locked --python 3.12 --managed-python
-uv run --locked python -m arknights_tutor
+uv run --locked python -m battle_coach
 ```
 
 第二条命令启动主窗。只改 Markdown 时无需启动程序、授权麦克风、连接云端或读取任何游戏窗口。不要将虚拟环境从另一条路径直接复制过来，移动后按锁文件重建。
+
+## 源码与工具
+
+[应用包](src/battle_coach)采用 Python 的 `src/` 布局。新增功能按职责放到[对应模块](README.md#源码导航)，通过 `battle_coach` 导入。测试在 [tests](tests) 中，模型安装、探测和资料签名等维护工具在 [tools](tools) 中。仓库根目录保留启动脚本和构建配置。
+
+[规则工作进程](src/battle_coach/teaching/worker.py)在独立解释器中运行。Windows 只复制 `worker.py`、`lessons.py` 和 `knowledge.json` 三个业务文件，不要让该路径依赖桌面界面、网络客户端或完整应用包。
 
 ## 按改动选择检查
 
@@ -29,7 +35,7 @@ uv run --locked python -m arknights_tutor
 
 ## 提交前复核
 
-- **改事实**　记录资料页面、修订号、适用服和前提。修改 [knowledge.json](arknights_tutor/knowledge.json) 时同步检查结构校验、计算、识别名单、档案、地图和网关。先复核公开句组，再考虑改变内置摘要。更新包的验签不能替代内容审阅。
+- **改事实**　记录资料页面、修订号、适用服和前提。修改 [knowledge.json](src/battle_coach/teaching/knowledge.json) 时同步检查结构校验、计算、识别名单、档案、地图和网关。先复核公开句组，再考虑改变内置摘要。更新包的验签不能替代内容审阅。
 - **改行为**　给出最小复现、修复前后差别和回归用例。保留错误前提、证据不足、打断、取消、超时和回放隔离的测试。不要为通过已知题改变题库期望，事实变更应保留修订理由及前后对照。
 - **改文档**　首页只保留上手和能力范围。用户动作写进[手册](docs/user-guide.md)，输入输出和失败处理写进[架构](docs/architecture.md)，专项细节只维护一处。在[目录](docs/README.md)提供入口。
 - **保护本地内容**　用自制、最小、可分享的样例。核对 `git diff --cached --stat` 和具体内容，不提交密钥、私钥、聊天记录、真实玩家截图、模型权重或数据库。预览图应来自空档案、无账号的副官自身窗口。

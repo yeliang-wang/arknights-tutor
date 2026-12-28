@@ -40,6 +40,18 @@
 
 副官只提供教学。不会点击、放技能、读取游戏进程内存或修改游戏数据。当前未覆盖全干员、活动、挑战、集成战略和卫戍协议。遇到识别错误请先停止当前观察，核对证据后再决定是否保存。
 
+## 源码导航
+
+应用代码集中在 [src/battle_coach](src/battle_coach)，安装后的启动命令保留为 `arknights-tutor`。从早期源码切换过来时，先重新执行安装脚本或 `uv sync --locked`，让本地环境指向新的源码目录。
+
+| 模块 | 负责内容 |
+| --- | --- |
+| [desktop](src/battle_coach/desktop) | 主窗口、战术地图、截图回放面板、玩家档案和偏好 |
+| [teaching](src/battle_coach/teaching) | 讲解规则、知识资料与更新、单局状态和规则工作进程 |
+| [perception](src/battle_coach/perception) | 读取授权窗口、本地文字识别和场景判断 |
+| [sandbox](src/battle_coach/sandbox) | 受限进程通信、Windows 隔离和资源上限 |
+| [speech.py](src/battle_coach/speech.py) · [model_gateway.py](src/battle_coach/model_gateway.py) | 本地语音输入与朗读、可选模型请求与响应校验 |
+
 ## 参与维护
 
 - [架构与接口](docs/architecture.md) · [开发和变更检查](CONTRIBUTING.md) · [Windows 验收计划](docs/windows-e2e.md)

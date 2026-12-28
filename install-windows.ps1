@@ -21,7 +21,7 @@ if (-not $uvExe) {
 $previousEnvironment = $env:UV_PROJECT_ENVIRONMENT
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    foreach ($required in @('uv.lock', 'pyproject.toml', 'arknights_tutor\__main__.py', 'launch-windows.cmd')) {
+    foreach ($required in @('uv.lock', 'pyproject.toml', 'src\battle_coach\__main__.py', 'launch-windows.cmd')) {
         if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
             throw "源码目录缺少 $required，请完整解压项目后重试。"
         }

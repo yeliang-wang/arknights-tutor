@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 from PySide6.QtWidgets import QMessageBox
 
-from arknights_tutor import observation as obs
+from battle_coach.desktop import observation_panel as obs
 
 
 def _result(n):

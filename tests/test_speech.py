@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from arknights_tutor import speech
+from battle_coach import speech
 from tools import speech_model
 
 

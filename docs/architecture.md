@@ -6,7 +6,7 @@
 
 ## 1. 运行时与信任边界
 
-入口 [`__main__.py`](../arknights_tutor/__main__.py) 调用 [`app.main()`](../arknights_tutor/app.py)。Qt 主线程持有控件和会话，耗时任务通过 `QThreadPool` 等后台机制返回结果。规则计算每次启动一个新解释器。桌面程序不对外开放 HTTP 服务。
+入口 [`__main__.py`](../src/battle_coach/__main__.py) 调用 [`main_window.main()`](../src/battle_coach/desktop/main_window.py)。Qt 主线程持有控件和会话，耗时任务通过 `QThreadPool` 等后台机制返回结果。规则计算每次启动一个新解释器。桌面程序不对外开放 HTTP 服务。
 
 ```mermaid
 flowchart LR
@@ -18,9 +18,9 @@ flowchart LR
         VOICE["语音控制器"] -->|"可编辑的转写"| UI
         DB[("档案与笔记")] <--> UI
         PACK["验签后的资料快照"] --> UI
-        UI -->|"提问与上下文"| IPC["sandbox.py"]
+        UI -->|"提问与上下文"| IPC["sandbox/client.py"]
         MAP -->|"比较四向覆盖"| IPC
-        UI -->|"公开句组与语气"| GATE["gateway.py"]
+        UI -->|"公开句组与语气"| GATE["model_gateway.py"]
         GATE -->|"本地重组原句"| UI
         UI -->|"本地原答或提醒"| VOICE
     end
@@ -35,11 +35,11 @@ flowchart LR
 
 | 维护入口 | 职责和约束 |
 | --- | --- |
-| [app.py](../arknights_tutor/app.py)、[session.py](../arknights_tutor/session.py) | 组装状态、授予或撤回本轮输出资格、控制提醒及联网次数。无模型自动决策循环。 |
-| [capture.py](../arknights_tutor/capture.py)、[observation.py](../arknights_tutor/observation.py)、[vision.py](../arknights_tutor/vision.py) | 选窗或读取文件，调度 RapidOCR / ONNX 推理并提取字段。见[识别契约与标定](vision.md)。 |
-| [board.py](../arknights_tutor/board.py)、[lessons.py](../arknights_tutor/lessons.py) | 地图控件显示地形与覆盖，固定规则处理技能、选敌、培养、预算和复盘。事实来自[内置资料](../arknights_tutor/knowledge.json)或经验证的同结构更新。 |
-| [library.py](../arknights_tutor/library.py)、[preferences.py](../arknights_tutor/preferences.py)、[packs.py](../arknights_tutor/packs.py) | 管理本人确认的档案、教师偏好及外部资料版本。私有笔记只在本地显示。 |
-| [speech.py](../arknights_tutor/speech.py)、[gateway.py](../arknights_tutor/gateway.py) | [按键转写和系统朗读](speech.md)独立于[可选网络补充](gateway.md)。两者均不可用时仍可文字提问。 |
+| [main_window.py](../src/battle_coach/desktop/main_window.py)、[session.py](../src/battle_coach/teaching/session.py) | 组装状态、授予或撤回本轮输出资格、控制提醒及联网次数。无模型自动决策循环。 |
+| [capture.py](../src/battle_coach/perception/capture.py)、[observation_panel.py](../src/battle_coach/desktop/observation_panel.py)、[vision.py](../src/battle_coach/perception/vision.py) | 选窗或读取文件，调度 RapidOCR / ONNX 推理并提取字段。见[识别契约与标定](vision.md)。 |
+| [tactical_map.py](../src/battle_coach/desktop/tactical_map.py)、[lessons.py](../src/battle_coach/teaching/lessons.py) | 地图控件显示地形与覆盖，固定规则处理技能、选敌、培养、预算和复盘。事实来自[内置资料](../src/battle_coach/teaching/knowledge.json)或经验证的同结构更新。 |
+| [player_library.py](../src/battle_coach/desktop/player_library.py)、[preferences.py](../src/battle_coach/desktop/preferences.py)、[packs.py](../src/battle_coach/teaching/packs.py) | 管理本人确认的档案、教师偏好及外部资料版本。私有笔记只在本地显示。 |
+| [speech.py](../src/battle_coach/speech.py)、[model_gateway.py](../src/battle_coach/model_gateway.py) | [按键转写和系统朗读](speech.md)独立于[可选网络补充](gateway.md)。两者均不可用时仍可文字提问。 |
 
 ## 2. 一次问答如何完成
 
@@ -47,7 +47,7 @@ flowchart LR
 
 1. `BoardPanel._start` 请求四个朝向的覆盖，`_confirm` 向主窗提交干员、行、列和朝向。地图使用从 1 开始的行列，左上角为原点。改变方向时原确认失效。
 2. `MainWindow.ask` 使旧轮次失效，复制当前上下文。若选了对照方向，快捷问题附加“改朝…”条件。文字、按键转写和快捷问题共用这个入口。
-3. `sandbox.transact` 将问题与资料快照交给规则进程。`lessons.answer` 根据问题中的名称、条件和关键词选择分支，`_board` 使用 `coverage` 判断射程差异。仅凭射程无法认定漏怪或失败原因。
+3. `sandbox.client.transact` 将问题与资料快照交给规则进程。`lessons.answer` 根据问题中的名称、条件和关键词选择分支，`_board` 使用 `coverage` 判断射程差异。仅凭射程无法认定漏怪或失败原因。
 4. `MainWindow.received` 核对轮次，再呈现状态和本地原答。复盘可附加最近五条临时记录，私人笔记按干员在本地追加。朗读使用规则原文，云端补充在通过校验后另行追加。
 5. 在“偏好与资料”启用联网只使请求具备资格。用户还需预览这一次的正文并确认。取消、超时、模型返回非法内容时保留本地结果。
 
@@ -85,7 +85,7 @@ sequenceDiagram
 
 ### 规则进程协议
 
-对照 [sandbox.py](../arknights_tutor/sandbox.py) 和 [worker.py](../arknights_tutor/worker.py) 修改两端。每个进程只处理一次请求。标准输入输出均使用 **4 字节无符号大端长度 + UTF-8 JSON**，单向正文最多 65,536 字节。不要把诊断日志写进响应管道。
+对照 [client.py](../src/battle_coach/sandbox/client.py) 和 [worker.py](../src/battle_coach/teaching/worker.py) 修改两端。每个进程只处理一次请求。标准输入输出均使用 **4 字节无符号大端长度 + UTF-8 JSON**，单向正文最多 65,536 字节。不要把诊断日志写进响应管道。
 
 | 操作 | 请求内容，另含 `id` 和 `op` | 结果 |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ sequenceDiagram
 
 ### 操作系统与模型各自能做什么
 
-- **Windows** 使用 [win_sandbox.py](../arknights_tutor/win_sandbox.py) 建立 AppContainer、只读运行副本和 Job。配置上限为一个活动进程、256 MiB 提交内存，恢复执行后最多 1 秒。创建容器、准备副本和清理时间另计。详见[原生验证与已知边界](win-sandbox.md)。
+- **Windows** 使用 [windows.py](../src/battle_coach/sandbox/windows.py) 建立 AppContainer、只读运行副本和 Job。配置上限为一个活动进程、256 MiB 提交内存，恢复执行后最多 1 秒。创建容器、准备副本和清理时间另计。详见[原生验证与已知边界](win-sandbox.md)。
 - **macOS** 先加载可信规则及内置资料，再初始化 Seatbelt 并自检文件读取和本地绑定受阻，通过后才读请求。CPU 限额 1 秒，父进程等待上限 2 秒。其他操作系统由 `_exchange` 拒绝。
 - **DeepSeek** 只接收经本机白名单匹配的公开句组、语气和固定指令。响应允许 `order`、`tone`、`follow_up` 三个字段。本机验证编号全集、前后依赖与选项后取回原句。模型不能新增技能描述、执行计算、读取档案或调用工具。使用外部资料包或多图回放时，主窗禁止云端补充。
 

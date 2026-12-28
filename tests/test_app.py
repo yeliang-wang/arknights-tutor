@@ -4,7 +4,7 @@ import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QPushButton
 
-from arknights_tutor import app
+from battle_coach.desktop import main_window as app
 
 
 @pytest.fixture
@@ -79,7 +79,7 @@ def test_stale(ui, qtbot, monkeypatch):
 
 
 def test_replay_and_stop(ui, qtbot, monkeypatch):
-    from arknights_tutor import library
+    from battle_coach.desktop import player_library as library
 
     monkeypatch.setattr(library, "_confirm", lambda *a: True)
     ui.lib.offer(["芬"], {"elite": "0", "level": "40"})
@@ -136,9 +136,14 @@ def test_cloud_only_after_preview(ui, qtbot, monkeypatch):
 @pytest.mark.parametrize("mode", ["单图", "回放"])
 def test_stage_confirmation_retains_matching_frame_only(ui, mode):
     ui.source_changed(mode)
-    frame = dict(
-        scene="战前", stage="1-7", names=[], fields={}, board={}, evidence=["1-7"]
-    )
+    frame = {
+        "scene": "战前",
+        "stage": "1-7",
+        "names": [],
+        "fields": {},
+        "board": {},
+        "evidence": ["1-7"],
+    }
     ui.observe(frame)
     ui.stage.setCurrentIndex(1)
     assert not ui.code and not ui.s.history and not ui.s.mark

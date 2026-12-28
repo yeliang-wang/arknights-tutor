@@ -14,8 +14,9 @@ from time import perf_counter
 import numpy as np
 from PySide6.QtGui import QColor, QFont, QGuiApplication, QImage, QPainter
 
-from arknights_tutor import sandbox, vision
-from arknights_tutor.session import HINTS, Session
+from battle_coach.perception import vision
+from battle_coach.sandbox import client as sandbox
+from battle_coach.teaching.session import HINTS, Session
 
 TITLES = {
     "菜单": "干员列表",

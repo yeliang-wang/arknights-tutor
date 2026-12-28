@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .lessons import OPERATORS, stage_map
+from battle_coach.teaching.lessons import OPERATORS, stage_map
 
 _DIRECTIONS = {"上": "↑", "右": "→", "下": "↓", "左": "←"}
 _OPPOSITE = {"上": "下", "右": "左", "下": "上", "左": "右"}
@@ -63,7 +63,7 @@ class _CompareTask(QRunnable):
     @Slot()
     def run(self):
         try:
-            from .sandbox import compare
+            from battle_coach.sandbox.client import compare
 
             data = compare(*self.args)
             if type(data) is not dict or data.keys() != _DIRECTIONS.keys():

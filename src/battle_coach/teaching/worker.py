@@ -1,4 +1,4 @@
-"""Entry point for sandbox.py only. Nothing from stdin is interpreted as code."""
+"""Entry point for the sandbox client only. Nothing from stdin is interpreted as code."""
 
 import hashlib
 import json

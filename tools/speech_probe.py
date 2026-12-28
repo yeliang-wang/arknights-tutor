@@ -8,8 +8,8 @@ import wave
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from arknights_tutor.speech import Speech, _tts
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from battle_coach.speech import Speech, _tts
 
 
 def synthesize(target: Path):

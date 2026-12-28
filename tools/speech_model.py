@@ -7,8 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from arknights_tutor.speech import MODEL_FILES, MODEL_NAME, check_model, model_dir
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from battle_coach.speech import MODEL_FILES, MODEL_NAME, check_model, model_dir
 
 REVISION = "63ddc3cd0f2810b68289a7b3876e62ef5d53d6df"
 

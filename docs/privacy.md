@@ -26,7 +26,7 @@
 
 ## 查找、备份与恢复
 
-在 Windows 项目根目录打开 PowerShell，运行以下只读查询。它使用与[桌面入口](../arknights_tutor/app.py)相同的应用名和 Qt 路径规则，只打印目录。
+在 Windows 项目根目录打开 PowerShell，运行以下只读查询。它使用与[桌面入口](../src/battle_coach/desktop/main_window.py)相同的应用名和 Qt 路径规则，只打印目录。
 
 ```powershell
 .\.venv\Scripts\python.exe -c "from PySide6.QtCore import QCoreApplication,QStandardPaths as P; app=QCoreApplication([]); app.setApplicationName('Arknights Tutor'); print(P.writableLocation(P.AppLocalDataLocation))"

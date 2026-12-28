@@ -14,11 +14,12 @@ import zipfile
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
+from battle_coach.teaching import RULES_DIR as _RULES
+
 P, D, W, Z, S = c.c_void_p, c.c_uint32, c.c_uint16, c.c_size_t, c.c_wchar_p
 ref = c.byref
 _MAX = 65540
 _MEMORY = 256 * 1024 * 1024
-_RULES = Path(__file__).resolve().parent
 _JOB_LIMITS = (
     0x0008 | 0x0100 | 0x0200 | 0x2000
 )  # active, process/job memory, kill on close

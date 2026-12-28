@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .lessons import _OPS, OPERATORS
+from battle_coach.teaching.lessons import _OPS, OPERATORS
 
 # https://prts.wiki/w/干员等级
 _LEVELS = {3: (40, 55), 4: (45, 60, 70), 5: (50, 70, 80), 6: (50, 80, 90)}

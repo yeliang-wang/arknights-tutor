@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from arknights_tutor import win_sandbox as box
+from battle_coach.sandbox import windows as box
 
 
 def frame(body=b"{}"):
@@ -239,7 +239,7 @@ def test_verify_before_resume_and_discard_failures(monkeypatch, failure):
     os.name != "nt", reason="Requires native Windows AppContainer and Job APIs"
 )
 def test_windows_real_worker():
-    from arknights_tutor.sandbox import packet
+    from battle_coach.sandbox.client import packet
 
     response = box.run_worker(
         box._RULES / "worker.py", packet({"op": "probe", "id": "abc"}), 1

@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from PySide6.QtCore import Qt, QTimer
 
-from arknights_tutor import library
+from battle_coach.desktop import player_library as library
 
 
 @pytest.fixture

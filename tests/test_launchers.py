@@ -39,11 +39,11 @@ def test_install_is_locked_scoped_and_opt_in():
 def test_windows_starts_existing_environment():
     command = CMD.read_text(encoding="ascii")
     assert 'pushd "%~dp0"' in command
-    assert '".venv\\Scripts\\python.exe" -m arknights_tutor' in command
+    assert '".venv\\Scripts\\python.exe" -m battle_coach' in command
     assert "exit /b %result%" in command
     assert "DisableDelayedExpansion" in command
     assert "uv sync" not in command and "speech_model" not in command
-    assert "import main" in (ROOT / "arknights_tutor" / "__main__.py").read_text(
+    assert "import main" in (ROOT / "src" / "battle_coach" / "__main__.py").read_text(
         encoding="utf-8"
     )
 
@@ -69,7 +69,7 @@ def test_mac_launcher_resolves_own_directory_and_propagates_failure(tmp_path):
     test_python.parent.mkdir(parents=True)
     test_python.write_text("""#!/bin/bash
 [ -z "$PYTHONPATH" ] && [ -z "$PYTHONHOME" ] && [ "$PYTHONNOUSERSITE" = 1 ] || exit 3
-[ "$#" = 2 ] && [ "$1" = -m ] && [ "$2" = arknights_tutor ] || exit 4
+[ "$#" = 2 ] && [ "$1" = -m ] && [ "$2" = battle_coach ] || exit 4
 pwd -P
 exit 17
 """)
@@ -111,3 +111,33 @@ def test_powershell_parses_without_executing():
         timeout=15,
         env={**os.environ, "TUTOR_TEST_INSTALLER": str(PS1)},
     )
+
+
+def test_desktop_entry_points_are_consistent():
+    import tomllib
+
+    from battle_coach import __main__ as entry
+    from battle_coach.desktop import main_window
+
+    config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert config["project"]["gui-scripts"]["arknights-tutor"] == (
+        f"{main_window.__name__}:main"
+    )
+    assert entry.main is main_window.main
+    assert r"src\battle_coach\__main__.py" in PS1.read_text(encoding="utf-8-sig")
+
+
+def test_moved_resources_do_not_depend_on_current_directory(monkeypatch, tmp_path):
+    from battle_coach import model_gateway, speech
+    from battle_coach.sandbox import client, windows
+    from battle_coach.teaching import KNOWLEDGE_FILE, lessons, packs
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("ARKNIGHTS_ASR_DIR", raising=False)
+    assert speech.model_dir() == ROOT / ".models" / speech.MODEL_NAME
+    teaching = Path(lessons.__file__).resolve().parent
+    assert client.WORKER == windows._RULES / "worker.py" == teaching / "worker.py"
+    assert client.WORKER.is_file()
+    assert KNOWLEDGE_FILE == model_gateway.KNOWLEDGE_FILE == teaching / "knowledge.json"
+    assert KNOWLEDGE_FILE.is_file()
+    assert packs.PUBLISHER == teaching / "publisher.pem"
