@@ -340,12 +340,25 @@ class MainWindow(QMainWindow):
             self.welcome()
 
     def stage_changed(self):
+        # Preserve only the frame whose stage the player is confirming.
+        frame = self.preview_data
+        detected = frame.get("stage")
+        if self.code and detected and detected != self.code:
+            self.stage.blockSignals(True)
+            self.stage.setCurrentIndex(0)
+            self.stage.blockSignals(False)
         self.withdraw()
         self.s.reset(self.s.mode)
         self.load_pack()
         self.last = ""
         self.configure()
-        self.notice.setText("已切换关卡，请核对普通难度和当前画面。")
+        if detected and self.code == detected:
+            self.observe(frame)
+        elif detected and not self.code:
+            self.preview_data = frame
+            self.notice.setText(f"画面疑似 {detected}，请核对后选择对应普通关卡。")
+        else:
+            self.notice.setText("已切换关卡，请核对普通难度和当前画面。")
 
     def profile_changed(self):
         self.cancel()

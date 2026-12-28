@@ -1,14 +1,26 @@
 # arknights-tutor · 副官
 
-一款中文《明日方舟》桌面教学助手。只读教学，所有操作由玩家完成。个人试用开发版 0.1.0，非官方项目。
+《明日方舟》中文桌面教学助手，个人试用开发版 **v0.1.0**。Python 3.12 和 PySide6 原生窗口。只提供讲解和提醒，所有游戏操作由玩家完成。非官方项目。
 
-目前开发目标为国服普通 1-4 和 1-7、12 名干员。优先验证 macOS 离线规则与截图回放，Windows 11 真实游戏验收和奈涼教学试用另行进行。
+## 启动
 
-- [知识来源与适用范围](docs/knowledge.md)
-- [本地中文语音](docs/speech.md)
-- [画面识别](docs/vision.md)
-- [模型网关](docs/gateway.md)
-- [资料更新](docs/packs.md)
-- [Windows 规则沙箱](docs/win-sandbox.md)
+- Windows 11 x64 安装 uv 后在项目目录运行 `./install-windows.ps1`，再双击 **launch-windows.cmd**。语音输入可在安装时加 `-WithSpeech`。详见[安装说明](docs/install.md)。
+- 源码开发环境使用 `uv sync --locked --python 3.12 --managed-python`，然后运行 `uv run --locked python -m arknights_tutor`。首次同步需要下载依赖。默认本地、静音，无需模型密钥即可提问。
 
-测试使用 Python 3.12 和 uv。运行 `uv sync --locked` 后执行 `uv run --locked python -m pytest -q`。
+## 第一次体验
+
+1. 选择普通 1-7、克洛丝，问“带哪个技能？”。点“展开讲讲”了解数值和条件。
+2. 在战术地图点第 3 行第 2 列高台，选“右”并确认标记。问“为什么没打到？”，然后改朝左重新确认。对比第 4 行第 3 列路口的覆盖变化。
+3. 在“截图与回放”中导入有权使用的截图，核对识别阶段和普通关卡。单图识别出的档案由本人确认后保存。多图回放不读写个人档案，不调用云端。
+4. 结算时点“复盘这一局”，核对阶段记录。没有站位或画面证据时，先补充信息再分析。
+
+## 当前覆盖
+
+- 国服普通 1-4、1-7，12 名样例干员、19 个技能，含精英化材料核算和能天使两条模组分支比较。见[知识来源和范围](docs/knowledge.md)。
+- [本地画面识别](docs/vision.md)、手动确认站位与朝向、阶段提醒、私人学习记录、[中文语音](docs/speech.md)和[资料包更新](docs/packs.md)。未提供全模式攻略、全图自动战况理解或自动操作。
+- 规则在独立受限进程中计算，见 [Windows 沙箱](docs/win-sandbox.md)。可选 [DeepSeek 网关](docs/gateway.md)仅在逐次预览确认后请求公开教学句的排列，不向模型开放本机操作。
+- Windows 窗口观察须先核对游戏服务规则。真实客户端、设备语音、在线服务和实际教学效果仍待后续验证。此仓库提供源码和启动脚本，尚未发布安装包。
+
+## 开发测试
+
+使用 `uv run --locked python -m pytest -q -rs` 运行测试集，缺少相应平台或工具时会列出跳过项。单元测试、[教学题回归](docs/content-acceptance.md)及[工程测量](docs/mac-probes.md)各有独立范围。Windows 真机游戏 E2E 另行安排。

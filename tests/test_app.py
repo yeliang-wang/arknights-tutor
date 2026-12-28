@@ -131,3 +131,21 @@ def test_cloud_only_after_preview(ui, qtbot, monkeypatch):
     assert "二连射" in ui.output.toPlainText()
     ui.cloud_preview()
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("mode", ["单图", "回放"])
+def test_stage_confirmation_retains_matching_frame_only(ui, mode):
+    ui.source_changed(mode)
+    frame = dict(
+        scene="战前", stage="1-7", names=[], fields={}, board={}, evidence=["1-7"]
+    )
+    ui.observe(frame)
+    ui.stage.setCurrentIndex(1)
+    assert not ui.code and not ui.s.history and not ui.s.mark
+    ui.stage.setCurrentIndex(2)
+    assert ui.code == "1-7" and ui.s.mode == mode
+    assert ui.s.scene == "战前" and ui.s.history == ["战前"]
+    assert ui.preview_data["evidence"] == ["1-7"]
+    ui.withdraw()
+    ui.stage.setCurrentIndex(1)
+    assert ui.code == "1-4" and not ui.preview_data and not ui.s.history
