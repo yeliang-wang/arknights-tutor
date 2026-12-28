@@ -1,0 +1,27 @@
+[project]
+name = "arknights-tutor"
+version = "0.1.0"
+description = "副官 — A read-only Chinese desktop tutor for Arknights"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+ "PySide6-Essentials>=6.8,<6.11",
+ "rapidocr-onnxruntime>=1.4.4,<2",
+ "onnxruntime>=1.20,<2",
+ "opencv-python>=4.10,<5",
+ "numpy>=1.26,<3",
+ "pillow>=11",
+ "sounddevice>=0.5,<1",
+ "sherpa-onnx==1.13.8", "sherpa-onnx-core==1.13.8",
+ "windows-capture==2.0.1 ; sys_platform == 'win32'",
+ "cryptography>=44",
+]
+[dependency-groups]
+dev = ["pytest>=8", "pytest-qt>=4.4", "ruff>=0.11"]
+[project.gui-scripts]
+arknights-tutor = "arknights_tutor.app:main"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
