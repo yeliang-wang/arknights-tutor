@@ -75,6 +75,13 @@ def run():
             lessons._MODULES = data["modules"]
             lessons._MAPS = data["stages"]
         out["result"] = lessons.answer(msg["q"], ctx)
+    elif msg["op"] == "compare" and set(msg) == {"id", "op", "args"}:
+        stage, row, col, who, elite = msg["args"]
+        if stage not in lessons.STAGES or who not in lessons.OPERATORS:
+            raise ValueError()
+        out["result"] = {
+            d: lessons.coverage(stage, row, col, d, who, elite) for d in "上下左右"
+        }
     elif msg["op"] != "probe" or set(msg) != {"id", "op"}:
         raise ValueError()
     response = json.dumps(out, ensure_ascii=False).encode()

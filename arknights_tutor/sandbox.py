@@ -27,8 +27,8 @@ def _mac(payload):
     result = subprocess.run(
         [python, "-I", "-B", "-S", str(WORKER)],
         input=payload,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        capture_output=True,
+        check=False,
         env={"LC_CTYPE": "UTF-8"},
         cwd="/",
         timeout=2,
@@ -47,6 +47,10 @@ def transact(question, context, pack=None):
         "context": context,
         "pack": pack,
     }
+    return _exchange(req)
+
+
+def _exchange(req):
     payload = packet(req)
     if sys.platform == "darwin":
         raw = _mac(payload)
@@ -66,6 +70,26 @@ def transact(question, context, pack=None):
     ):
         raise RuntimeError("沙箱未返回可核对的本轮结果")
     ans = msg["result"]
+    if req["op"] == "compare":
+        if (
+            not isinstance(ans, dict)
+            or set(ans) != set("上下左右")
+            or not all(
+                isinstance(points, list)
+                and len(points) <= 77
+                and all(
+                    isinstance(x, list)
+                    and len(x) == 2
+                    and all(type(v) is int for v in x)
+                    and 1 <= x[0] <= 7
+                    and 1 <= x[1] <= 11
+                    for x in points
+                )
+                for points in ans.values()
+            )
+        ):
+            raise RuntimeError("范围结果不匹配")
+        return ans
     if (
         set(ans) != {"status", "sources", "facts", "text"}
         or ans["status"] not in ("ok", "conflict", "missing", "unsupported")
@@ -77,3 +101,15 @@ def transact(question, context, pack=None):
     ):
         raise RuntimeError("讲解数据格式不符")
     return ans
+
+
+def compare(stage, row, col, direction, operator, elite):
+    if direction not in ("上", "下", "左", "右"):
+        raise ValueError("未知方向")
+    return _exchange(
+        {
+            "id": uuid.uuid4().hex,
+            "op": "compare",
+            "args": [stage, row, col, operator, elite],
+        }
+    )
